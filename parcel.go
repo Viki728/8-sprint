@@ -64,6 +64,10 @@ func (s ParcelStore) GetByClient(client int) ([]Parcel, error) {
 		}
 		res = append(res, p)
 	}
+	//Проверка курсора на наличие ошибок после завершения цикла
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
 	return res, nil
 }
 
